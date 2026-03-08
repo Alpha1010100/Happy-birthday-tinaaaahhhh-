@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Birthday Inspection Portal</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Segoe UI", sans-serif;
+background:linear-gradient(135deg,#fdfdfd,#e8f4ff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+color:#333;
+}
+
+.container{
+width:90%;
+max-width:500px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+margin-top:0;
+color:#2c6fff;
+}
+
+.progress{
+width:100%;
+background:#eee;
+border-radius:20px;
+overflow:hidden;
+height:20px;
+margin-top:20px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ffd54f,#ffb300);
+transition:width 0.3s;
+}
+
+.message{
+margin-top:15px;
+font-size:18px;
+}
+
+.badges{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+margin-top:15px;
+}
+
+.badge{
+background:#eaf2ff;
+padding:8px 12px;
+border-radius:20px;
+font-size:14px;
+}
+
+.stat{
+margin:8px 0;
+}
+
+button{
+margin-top:20px;
+padding:14px 20px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+}
+
+.primary{
+background:#28c76f;
+color:white;
+}
+
+.secondary{
+background:#ffd54f;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+display:none;
+width:80%;
+max-width:350px;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+@media(max-width:500px){
+h1{font-size:22px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<!-- SCAN SCREEN -->
+
+<div id="scanScreen" class="card">
+<h1>🎂 Government Birthday Department</h1>
+
+<p>Scanning the human for birthday eligibility...</p>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<div class="message" id="scanText">
+Scanning personality...
+</div>
+
+</div>
+
+<!-- RESULT SCREEN -->
+
+<div id="resultScreen" class="card" style="display:none">
+
+<h1>📋 Official Birthday Inspection Report</h1>
+
+<div class="stat"><b>Name:</b> <span id="name">kavuu ! 💃💃</span></div>
+<div class="stat"><b>Age Status:</b> Still young enough to act childish</div>
+
+<hr>
+
+<div class="stat">Drama Level: 110% 🎭</div>
+<div class="stat">Friendship Quality: 90% 🫶🏻</div>
+<div class="stat">Annoying Level: Never Acceptable 😒</div>
+<div class="stat">Weirdness Level: Certified Weirdo 🥴 </div>
+
+<div class="badges">
+<div class="badge">🎂 Certified Cake Lover 🚫 Certified Rosh paglu 🎀✅ </div>
+<div class="badge">🤝 Professional Best Friend</div>
+<div class="badge">📅 Officially One Year Older</div>
+</div>
+
+<h3 style="margin-top:20px;color:#28c76f">
+✅ Congratulations! You are officially APPROVED to celebrate your birthday.
+</h3>
+
+<p>You have successfully survived another year on Earth 🌍</p>
+
+<button class="primary" onclick="celebrate()">
+🎂 Click to Claim Your Birthday Cake
+</button>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div id="popup" class="popup">
+<h2>🎉 HAPPY BIRTHDAY! 🎉</h2>
+
+<p id="popupText">
+I was going to buy you a gift, but then I remembered you already have me. 😜
+</p>
+
+<button class="secondary" onclick="doNotClick()">
+Do Not Click This
+</button>
+
+</div>
+
+<script>
+
+const messages=[
+"Scanning personality...",
+"Checking age database...",
+"Detecting drama levels...",
+"Analyzing friendship quality..."
+]
+
+let progress=0
+let bar=document.getElementById("bar")
+let scanText=document.getElementById("scanText")
+
+let i=0
+
+let interval=setInterval(()=>{
+
+progress+=25
+bar.style.width=progress+"%"
+
+scanText.innerText=messages[i]
+i++
+
+if(progress>=100){
+clearInterval(interval)
+
+setTimeout(()=>{
+document.getElementById("scanScreen").style.display="none"
+document.getElementById("resultScreen").style.display="block"
+
+document.getElementById("birthdayMusic").play()
+
+},500)
+
+}
+
+},750)
+
+
+function celebrate(){
+
+document.getElementById("popup").style.display="block"
+
+document.getElementById("birthdayMusic").play()
+
+startConfetti()
+
+}
+
+function doNotClick(){
+
+alert("😏 I knew you would click it.\n\nThis proves your curiosity level is dangerously high. Distance may be far, but our friendship is always close. Sending you lots of love, good vibes, and virtual cake. 🎂🫶🏻✨")
+
+}
+
+
+
+
+
+
+/* CONFETTI */
+
+const canvas=document.getElementById("confetti")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let pieces=[]
+
+function startConfetti(){
+
+for(let i=0;i<150;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+size:5+Math.random()*5,
+speed:2+Math.random()*3,
+color:`hsl(${Math.random()*360},100%,60%)`
+})
+}
+
+animate()
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+pieces.forEach(p=>{
+p.y+=p.speed
+if(p.y>canvas.height)p.y=-10
+
+ctx.fillStyle=p.color
+ctx.fillRect(p.x,p.y,p.size,p.size)
+})
+
+requestAnimationFrame(animate)
+
+}
+
+</script>
+<audio id="birthdayMusic">
+  <source src="badhai.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
